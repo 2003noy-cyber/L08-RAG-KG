@@ -52,13 +52,27 @@ The agent downloaded Wikipedia tables with Python (pandas, lxml, openpyxl, reque
 
 | File | Sheets (rows) | Sources |
 |---|---|---|
-| `kg-a/countries.xlsx` | Population (___) · Area (___) · Info (___) · Sources (___) | Wikipedia: population, area, continents |
-| `kg-b/nobel.xlsx` | ByCountry (___) · Laureates (___) · ByCategory (___) · Sources (___) | Wikipedia: Nobel laureates by country, list of laureates |
+| `kg-a/countries.xlsx` | Population (239) · Area (239) · Info (239) · Sources (4) | Wikipedia: population, area, continents, national capitals |
+| `kg-b/nobel.xlsx` | ByCountry (80) · Laureates (413) · ByCategory (6) · Sources (4) | Wikipedia: Nobel laureates by country, list of laureates |
 
 ![Step 2 – building countries.xlsx](screenshots/02-countries-build.png)
 ![Step 3 – building nobel.xlsx](screenshots/03-nobel-build.png)
 
-**Explanation:** ___ (e.g. how a laureate with two countries was handled)
+**Explanation:**
+
+*countries.xlsx (kg-a)*
+- The country names on the Population page are the master list. Names from the other pages were renamed to match (e.g. "Korea, South" -> "South Korea"). All three data sheets list the same 239 countries.
+- Aggregates and non-countries were dropped (World, Antarctica, Antarctic claims, "Kingdom of Denmark"), as were territories with no population row (e.g. Svalbard).
+- The continent page has no capitals, so capitals come from a fourth page, "List of national capitals" (4 rows in Sources).
+- The continent page gives each country a single continent, so Russia, Turkey and Georgia appear as Asia.
+- Only 3 values are empty, all capitals: Hong Kong, Macau, Saint Helena. No numbers were invented.
+
+*nobel.xlsx (kg-b)*
+- Country names were matched to the Info sheet of countries.xlsx (e.g. Czechia -> Czech Republic, Republic of China -> Taiwan, "Russia/USSR" -> Russia).
+- Research decision: Soviet-era laureates are counted under Russia, which affects Russia's per-capita result.
+- Tibet and Yugoslavia have no match in countries.xlsx and were left out. Taiwan was also left out of ByCountry, because Wikipedia gives its count as the range "1-6" and not a single number.
+- A laureate listed under two countries gets one row per country, so the per-country total is larger than the number of people.
+- Laureates covers 2000-2026. Seven Peace Prize organizations (e.g. UN, EU) have no country and are not in the sheet.
 
 ## ✅ Step 4 · Checkpoint: verifying the files
 - [ ] 2 files, 4 sheets each, every sheet is a named table
