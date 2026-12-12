@@ -110,9 +110,15 @@ The agent downloaded Wikipedia tables with Python (pandas, lxml, openpyxl, reque
 
 ![Step 7 – countries graph in Chrome](screenshots/07a-graph-a-html.png)
 ![Step 7 – the Israel node and its neighbors](screenshots/07b-israel-node.png)
+![Step 7 - example country node: Saudi Arabia and its neighbors](screenshots/07d-Saudi_Arabia-node.png)
 ![Step 7 – Nobel graph in Chrome](screenshots/07c-graph-b-html.png)
 
-**Explanation:** ___
+**Explanation:**
+- **Countries graph (kg-a):** 78 nodes · 144 edges · 10 communities (Asian Countries, Oceania/S. America & Sheets, European Countries, African Countries, Script Imports, ...).
+- **Finding: there is no Israel node.** During extraction graphify took a representative sample of 43 countries, and Israel was not among them. The data itself is in the converted source (population 10,310,300 as of 31 Oct 2026, area 21,937 km2, Asia, capital Jerusalem), but no node carries it. The closest nodes are Population sheet, Area sheet, Info sheet and Asia.
+- **Example node instead:** Saudi Arabia, community Asian Countries, degree 2, neighbors Asia and Population sheet. Country nodes do not hold the numbers themselves; the values stay in the sheets.
+- **Decision:** I did not let the agent add the missing ~200 countries by hand, so the measurement in steps 9-10 compares the real graphify output with the direct read.
+- **Expectation for step 10:** the graph is a summary, not a full index, so an answer that needs every country (laureates per million inhabitants) will likely be partial.
 
 ## Steps 7b–10 · Measurement: direct read vs. graph query
 Same question, same two files, two methods. Every measurement started with `/clear`; I read the counter with `/context` before and after the question.
