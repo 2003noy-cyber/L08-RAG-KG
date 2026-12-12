@@ -101,7 +101,7 @@ The agent downloaded Wikipedia tables with Python (pandas, lxml, openpyxl, reque
 ![Step 5 – /graphify appears in the command list](screenshots/05-graphify-skill.png)
 ![Step 6 – building the Nobel graph](screenshots/06-graph-b-build.png)
 
-**Graph stats:** ___ nodes · ___ edges · ___ communities · God nodes: ___
+**Graph stats (Nobel graph, kg-b):** 45 nodes · 68 edges · 5 communities (94% extracted, 6% inferred). God nodes: Sheet ByCountry (10 edges), Sheet ByCategory (9), main() (8), Sheet Laureates (8), parse_by_country() (7). The corpus was small (~6,300 words: nobel.xlsx + build_nobel.py), so graphify warned that a graph may not be needed. Part of the graph describes the build script rather than the data, and most countries are not separate nodes. The build cost was not recorded (cost = 0).
 
 ## ✅ Step 7 · Checkpoint: two graphs
 - [ ] `kg-a/graphify-out` and `kg-b/graphify-out` exist
