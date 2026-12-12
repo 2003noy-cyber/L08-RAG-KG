@@ -85,11 +85,11 @@ The agent downloaded Wikipedia tables with Python (pandas, lxml, openpyxl, reque
 
 | Number checked | In Excel | On Wikipedia | Match? |
 |---|---|---|---|
-| ___ | ___ | ___ | ✅ |
-| ___ | ___ | ___ | ✅ |
-| ___ | ___ | ___ | ✅ |
+| Israel population (countries.xlsx > Population) | 10,310,300 | 10,310,300 | ✅ |
+| France area km2 (countries.xlsx > Area) | 643,801 | 643,801 | ✅ |
+| United States laureates (nobel.xlsx > ByCountry) | 426 | 426 (429 prizes) | ✅ |
 
-**Mismatches found and explanation:** ___ (e.g. historical states such as Soviet Union and West Germany have no row in today's population table; this is a documented research decision, not an error.)
+**Mismatches found and explanation:** None. All 80 countries in ByCountry match the Info sheet exactly (case-sensitive check). Names were already aligned while building nobel.xlsx in step 3: e.g. "Russia/USSR" -> Russia, Czechia -> Czech Republic. Tibet, Yugoslavia and Taiwan were excluded there, as explained above.
 
 ## Steps 5–6 · Installing graphify and building the Nobel graph
 `uv tool install "graphifyy[office]"` installs the program; `graphify install` copies the skill to `~\.claude\skills\graphify\SKILL.md`. Then I ran `/graphify .` in kg-b.
