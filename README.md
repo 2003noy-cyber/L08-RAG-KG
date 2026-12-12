@@ -80,7 +80,11 @@ The agent downloaded Wikipedia tables with Python (pandas, lxml, openpyxl, reque
 - [ ] The list of country-name mismatches is short and explained
 
 ![Step 4 – table names in Excel (Table Design)](screenshots/04a-table-names.png)
-![Step 4 – 3 numbers checked against Wikipedia](screenshots/04b-wikipedia-check.png)
+![Step 4 - Israel population: Wikipedia (left) vs countries.xlsx (right)](screenshots/04b-israel.png)
+
+![Step 4 - France area: Wikipedia (left) vs countries.xlsx (right)](screenshots/04b-france.png)
+
+![Step 4 - US laureates: Wikipedia (left) vs nobel.xlsx (right)](screenshots/04b-usa.png)
 ![Step 4 – cross-file name check](screenshots/04c-mismatch-check.png)
 
 | Number checked | In Excel | On Wikipedia | Match? |
