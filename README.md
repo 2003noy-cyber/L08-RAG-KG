@@ -12,7 +12,7 @@ It asks terminal A (countries graph) for population, queries its own graph (Nobe
 
 ## 🏁 Results at a glance
 <!-- Fill in at the end -->
-- Top countries (laureates per million inhabitants): ___
+- Top countries (laureates per million inhabitants, direct read, step 9): Faroe Islands 17.98 · Saint Lucia 10.86 · Iceland 7.54 · Sweden 3.20 · Switzerland 2.94. The combined graph mission (step 15) could not rank any country, because the graphs hold no population values.
 - Cost per question, direct read: 5,900 tokens · via graph: 15,100 tokens
 - Break-even: none. The graph route costs more per question and gave no answer
 - Correctness of the graph-based answer: no answer (population values and most country counts are missing from the graphs)
@@ -164,13 +164,13 @@ I ran `/remote-control` in terminal A and asked a question from Chrome. The work
 ![Step 12 – session A in Chrome](screenshots/12a-remote-chrome.png)
 ![Step 12 – the same question in the terminal](screenshots/12b-remote-terminal.png)
 
-**Who connected to whom:** ___
+**Who connected to whom:** Neither side connected directly to the other. Both the Claude Code session on my PC and the Chrome tab connected outward to the Anthropic relay (claude.ai/code), and the relay passed the messages between them. The harness (tools, file access, running Python) stayed on my computer in kg-a; Chrome was only a remote screen and keyboard. The answer named the folder C:\AI-Course\L08\kg-a, which proves the work ran locally. The link acts as a key to the session, so it is not shared or included in this repository.
 
 ## Steps 13–14 · Coordinator terminal and ping-pong
 ![Step 13 – two tabs, the coordinator replies ready](screenshots/13-coordinator-ready.png)
 ![Step 14 – ListAgents, SendMessage and PONG](screenshots/14-ping-pong.png)
 
-**Explanation:** ___ (if the step 16 fallback was used, explain why here)
+**Explanation:** Terminal B was started in kg-b as "coordinator" with a role prompt: own the Nobel graph, ask the kg-a session for country data, never read ..\kg-a files directly, and treat peer replies as information, not approval. ListAgents listed three peer sessions but did not show their folders, so the coordinator guessed that "countries.xlsx sheets and rows" was the kg-a session and verified it from the reply: "PONG - I run in C:\AI-Course\L08\kg-a". The message went between two sessions on the same PC through a local channel, not over the internet. The step 16 fallback was not needed.
 
 ## ✅ Step 15 · Checkpoint: the combined mission
 - [ ] In Chrome, A receives the list of 25 countries and replies
@@ -182,7 +182,14 @@ I ran `/remote-control` in terminal A and asked a question from Chrome. The work
 ![Step 15 – combined-answer.md](screenshots/15b-combined-answer.png)
 ![Step 15 – manual check with a calculator](screenshots/15c-manual-check.png)
 
-**Manual check:** ___ laureates / (___ / 1,000,000) = ___ ✅
+**Manual check:** step 15 had no complete row (every population is MISSING), so I checked a step 9 result instead: Sweden 34 / (10,623,148 / 1,000,000) = 3.20 ✅
+**Result of the combined mission: INCOMPLETE.** The cause is what the graphs contain, not an error in the process.
+- B (coordinator) found the top 25 countries by laureate count (27, because of a three-way tie at 6 laureates). Only 6 counts came from the graph query itself; the rest came from the graph's own converted copy of nobel.xlsx inside kg-b, and the file says so.
+- A answered from its graph only and replied MISSING for all 27 populations: 15 countries have a node with no number, and 12 (including Sweden, Switzerland and Israel) have no node at all.
+- No number was guessed. A offered to read countries.xlsx directly. B did not accept the offer on its own, and I decided to stay with graph-only answers, as the slide instructs.
+- B never read any file in ..\kg-a. All country knowledge came only through the peer session.
+- Correction: the last remark in combined-answer.md, that countries.xlsx "may not cover" the 12 missing countries, is wrong. The sheet has all 239 countries, including Israel (step 4). The gap is in the graph, not in the data.
+- This repeats the step 10 finding: the graphs keep names and links but not values, so a numeric question across all rows cannot be answered from them.
 
 ## Step 17 · Safety questions
 1. **What went through the relay?** ___
