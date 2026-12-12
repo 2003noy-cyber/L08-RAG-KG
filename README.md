@@ -13,9 +13,9 @@ It asks terminal A (countries graph) for population, queries its own graph (Nobe
 ## 🏁 Results at a glance
 <!-- Fill in at the end -->
 - Top countries (laureates per million inhabitants): ___
-- Cost per question, direct read: ___ tokens · via graph: ___ tokens
-- Break-even: after ___ questions the graphs are cheaper
-- Correctness of the graph-based answer: full / partial
+- Cost per question, direct read: 5,900 tokens · via graph: 15,100 tokens
+- Break-even: none. The graph route costs more per question and gave no answer
+- Correctness of the graph-based answer: no answer (population values and most country counts are missing from the graphs)
 
 ---
 
@@ -45,7 +45,7 @@ One folder per knowledge source; each graph is built inside its own folder.
 
 ![Step 1 – Claude Code running in kg-a](screenshots/01-claude-kg-a.png)
 
-**Explanation:** ___
+**Explanation:** The project lives in C:\AI-Course\L08 with one folder per knowledge source: kg-a (countries) and kg-b (Nobel laureates). Each folder later gets its own graphify-out graph, and a separate Claude Code session runs in each one (A = worker, B = coordinator).
 
 ## Steps 2–3 · Building the Excel files from Wikipedia
 The agent downloaded Wikipedia tables with Python (pandas, lxml, openpyxl, requests) and built two files. Each file has 4 sheets, and each sheet is a named Excel Table.
@@ -125,8 +125,8 @@ Same question, same two files, two methods. Every measurement started with `/cle
 
 | Measurement | Before | After | Difference |
 |---|---|---|---|
-| 9 · Direct read | ___ | ___ | ___ |
-| 10 · Via graph | ___ | ___ | ___ |
+| 9 · Direct read | 35,300 | 41,200 | 5,900 |
+| 10 · Via graph | 35,300 | 50,400 | 15,100 |
 
 ![Step 9 – /context before](screenshots/09a-context-before.png)
 ![Step 9 – answer from direct read](screenshots/09b-direct-answer.png)
@@ -135,20 +135,28 @@ Same question, same two files, two methods. Every measurement started with `/cle
 ![Step 10 – answer via graphs](screenshots/10b-graph-answer.png)
 ![Step 10 – /context after](screenshots/10c-context-after.png)
 
-**Comparing the answers:** identical / partial / different. ___
+**Comparing the answers:** different.
+- **Direct read (full answer):** Faroe Islands 17.98 · Saint Lucia 10.86 · Iceland 7.54 · Sweden 3.20 · Switzerland 2.94 laureates per million. I checked the arithmetic by hand (e.g. 34 / 10.623 = 3.20).
+- **Via graphs (no answer):** the Nobel graph has per-country counts for only a few large countries; all others are merged into one node, "Long tail of countries with 1-3 laureates". The countries graph has 44 country nodes and none of them carries a population value. The agent refused to fill the gap from memory, which is the correct behavior.
+- **Note on the metric:** tiny populations rise to the top of a per-million ranking. Counting only countries with at least 10 laureates, the top 5 are Sweden, Switzerland, Austria, Norway and Denmark.
 
 ## ✅ Step 11 · Checkpoint: tokens.md
 | Method | Cost per question | Answer |
 |---|---|---|
-| Direct read of both files | ___ | full / partial |
-| Query on both graphs | ___ | full / partial |
-| Building both graphs (one time) | ___ | — |
+| Direct read of both files | 5,900 | full |
+| Query on both graphs | 15,100 | none (no ranking possible) |
+| Building both graphs (one time) | ~47,500 (estimate: cost.json recorded 0) | — |
 
-**Break-even:** ___ / (___ − ___) ≈ ___ questions.
+**Break-even:** none. The graph route costs 9,200 more tokens per question (15,100 vs 5,900), so the gap grows with every question, even before adding the ~47,500 build cost.
 
 ![Step 11 – measure.md and tokens.md](screenshots/11-tokens-md.png)
 
-**Conclusion (correctness, not only cost):** ___
+**Conclusion (correctness, not only cost):**
+- For this question a graph is the wrong tool. It needs exact numbers for every row of two tables, and graphify kept concepts and links (countries, continents, sheets) instead of the numeric values. So the graph route was both more expensive and unable to answer.
+- `graphify query` returns a subgraph that goes into the context, while the direct read ran a short Python script that returned only the result. That is why the direct read was cheaper.
+- The build cost was not recorded (cost.json = 0), but a semantic-extraction subagent did run during the build (about 53 seconds for kg-b), so the real cost was not zero. ~47,500 is the agent's estimate from word counts and graph size.
+- /context shows what is in the context window at that moment. The billed cost is higher, because every think-act-check round sends the context again.
+- A graph is worth building when the corpus is too large for one context window, when many different questions will be asked, and when the relations between items matter more than exact values.
 
 ## Step 12 · Remote Control: terminal A inside Chrome
 I ran `/remote-control` in terminal A and asked a question from Chrome. The work ran on my computer, in the kg-a folder.
@@ -188,4 +196,4 @@ I ran `/remote-control` in terminal A and asked a question from Chrome. The work
 See [reflection.md](reflection.md).
 
 ---
-> Data collected from English Wikipedia on ___ (Retrieved column in the Sources sheets). Remote Control links are not included in this repository.
+> Data collected from English Wikipedia on 11 Dec 2026 (Retrieved column in the Sources sheets). Remote Control links are not included in this repository.
